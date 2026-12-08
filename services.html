@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="updateBadge()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Our services</h1>
+                <p class="intro mb-0">Specialist care for every stage of life</p>
+            </div>
+        </section>
+
+        <!-- ===== JUMP LINKS (N1: a link to a section on the same page) ===== -->
+        <section class="container py-4 text-center">
+            <p>Choose a service to jump straight to it:</p>
+                <a href="#checkups" class="btn btn-brand-outline btn-sm mb-2">General Checkups</a>
+                <a href="#cardiology" class="btn btn-brand-outline btn-sm mb-2">Cardiology</a>
+                <a href="#paediatrics" class="btn btn-brand-outline btn-sm mb-2">Paediatrics</a>
+                <a href="#orthopaedics" class="btn btn-brand-outline btn-sm mb-2">Orthopaedics</a>
+                <a href="#neurology" class="btn btn-brand-outline btn-sm mb-2">Neurology</a>
+                <a href="#dental" class="btn btn-brand-outline btn-sm mb-2">Dental Care</a>
+                <a href="#surgery" class="btn btn-brand-outline btn-sm mb-2">General Surgery</a>
+                <a href="#emergency" class="btn btn-brand-outline btn-sm mb-2">24/7 Emergency</a>
+                <a href="#pharmacy" class="btn btn-brand-outline btn-sm mb-2">Pharmacy</a>
+        </section>
+
+        <!-- ===== GENERAL CHECKUPS ===== -->
+        <section class="py-5" id="checkups">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/checkups.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">General Checkups</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Sat, 9am–6pm</p>
+                        <p>A general checkup is the simplest way to catch health problems early, before they cause symptoms. Our GPs spend at least 20 minutes with you, go through your results in plain language and give you a written plan to take home.</p>
+                        <p>Checkups are free once a year for registered patients. You can also book one any time you are worried about something and don't know which specialist to see.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Blood pressure and heart rate</li>
+                            <li>Blood sugar (diabetes) check</li>
+                            <li>Cholesterol blood test</li>
+                            <li>Height, weight and BMI</li>
+                            <li>Eyesight and hearing screen</li>
+                            <li>Lifestyle advice on diet, sleep and exercise</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Tiredness or low energy</li>
+                            <li>Headaches</li>
+                            <li>Weight changes</li>
+                            <li>Coughs and colds that won't clear</li>
+                            <li>Repeat prescriptions</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#sarah-mitchell">Dr Sarah Mitchell</a>, <a href="doctors.html#tom-hughes">Dr Tom Hughes</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('General Medicine', '')">Book general checkups</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== CARDIOLOGY ===== -->
+        <section class="bg-brand-light py-5" id="cardiology">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/cardiology.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Cardiology</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Fri, 9am–5pm</p>
+                        <p>Our cardiology team looks after your heart, from a first ECG to long-term care after a heart attack. Most tests are done on the same day as your appointment, so you get answers quickly.</p>
+                        <p>If you have chest pain right now, don't book online. Call 999 or come straight to our Emergency department.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>ECG (heart tracing)</li>
+                            <li>Echocardiogram (heart ultrasound)</li>
+                            <li>24-hour heart monitor</li>
+                            <li>Exercise stress test</li>
+                            <li>Blood pressure clinic</li>
+                            <li>Cardiac rehabilitation classes</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>High blood pressure</li>
+                            <li>Chest pain</li>
+                            <li>Palpitations or irregular heartbeat</li>
+                            <li>Breathlessness</li>
+                            <li>Heart failure</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#arjun-patel">Dr Arjun Patel</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('Cardiology', '')">Book cardiology</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== PAEDIATRICS ===== -->
+        <section class="py-5" id="paediatrics">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/paediatrics.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Paediatrics</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Sat, 9am–5pm</p>
+                        <p>Our children's clinic is built around kids: a play corner in the waiting room, shorter waits and doctors who know how to explain things to a nervous five-year-old.</p>
+                        <p>We follow the UK childhood vaccination schedule and can catch up on any jabs your child has missed.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Newborn and baby checks</li>
+                            <li>Childhood vaccinations</li>
+                            <li>Growth and development reviews</li>
+                            <li>Asthma and allergy clinic</li>
+                            <li>School and sports medicals</li>
+                            <li>Advice for parents</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Fever and infections</li>
+                            <li>Ear and throat infections</li>
+                            <li>Asthma</li>
+                            <li>Eczema and rashes</li>
+                            <li>Feeding and sleep problems</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#grace-okafor">Dr Grace Okafor</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('Paediatrics', '')">Book paediatrics</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== ORTHOPAEDICS ===== -->
+        <section class="bg-brand-light py-5" id="orthopaedics">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/orthopaedics.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Orthopaedics</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Fri, 9am–6pm</p>
+                        <p>From a twisted ankle to a hip replacement, our orthopaedic team treats problems with bones, joints, muscles and ligaments.</p>
+                        <p>X-ray and physiotherapy are in the same building, so most patients are scanned and start treatment on the day of their first visit.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Digital X-ray</li>
+                            <li>Fracture clinic</li>
+                            <li>Sports injury assessment</li>
+                            <li>Joint injections</li>
+                            <li>Physiotherapy</li>
+                            <li>Hip and knee surgery referrals</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Broken bones</li>
+                            <li>Knee and back pain</li>
+                            <li>Sports injuries</li>
+                            <li>Arthritis</li>
+                            <li>Frozen shoulder</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#james-turner">Dr James Turner</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('Orthopaedics', '')">Book orthopaedics</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== NEUROLOGY ===== -->
+        <section class="py-5" id="neurology">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/neurology.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Neurology</h2>
+                        <p class="text-brand fw-bold">Opening hours: Tue–Fri, 9am–5pm</p>
+                        <p>Neurology covers the brain, spine and nerves. Our neurologists see patients with long-term conditions as well as new symptoms that need investigating.</p>
+                        <p>We work closely with the scanning team, so MRI and CT scans can usually be arranged within a week.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Specialist neurology consultation</li>
+                            <li>EEG (brain wave test)</li>
+                            <li>Nerve conduction studies</li>
+                            <li>MRI and CT scan referrals</li>
+                            <li>Memory clinic</li>
+                            <li>Epilepsy nurse support</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Migraines and headaches</li>
+                            <li>Epilepsy and seizures</li>
+                            <li>Numbness or tingling</li>
+                            <li>Memory problems</li>
+                            <li>Multiple sclerosis</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#daniel-lee">Dr Daniel Lee</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('Neurology', '')">Book neurology</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== DENTAL CARE ===== -->
+        <section class="bg-brand-light py-5" id="dental">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/dental.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Dental Care</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Sat, 8am–6pm</p>
+                        <p>Our modern dental suite offers everything from a routine check-up to same-day emergency treatment for toothache.</p>
+                        <p>Nervous about the dentist? Tell us when you book and we'll give you a longer appointment and explain every step first.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Dental check-up and X-rays</li>
+                            <li>Scale and polish</li>
+                            <li>Fillings</li>
+                            <li>Root canal treatment</li>
+                            <li>Children's dentistry</li>
+                            <li>Emergency toothache appointments</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Toothache</li>
+                            <li>Bleeding gums</li>
+                            <li>Broken or chipped teeth</li>
+                            <li>Sensitive teeth</li>
+                            <li>Bad breath</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#elena-rossi">Dr Elena Rossi</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('Dentistry', '')">Book dental care</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== GENERAL SURGERY ===== -->
+        <section class="py-5" id="surgery">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/surgery.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">General Surgery</h2>
+                        <p class="text-brand fw-bold">Opening hours: Mon–Fri, 8am–6pm</p>
+                        <p>Our surgeons carry out planned operations in four modern theatres. Many procedures are keyhole (small cuts), so most patients go home the same day or the next morning.</p>
+                        <p>Before any operation you will meet your surgeon and the anaesthetist, and you'll get a printed guide to recovery.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Surgical consultation</li>
+                            <li>Keyhole (laparoscopic) surgery</li>
+                            <li>Hernia repair</li>
+                            <li>Gallbladder removal</li>
+                            <li>Day-case procedures</li>
+                            <li>Follow-up wound clinic</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Hernias</li>
+                            <li>Gallstones</li>
+                            <li>Appendicitis</li>
+                            <li>Lumps and cysts</li>
+                            <li>Varicose veins</li>
+                        </ul>
+                        <p><strong>Your doctors:</strong> <a href="doctors.html#omar-haddad">Dr Omar Haddad</a></p>
+                        <a href="book.html" class="btn btn-brand" onclick="chooseDoctor('General Surgery', '')">Book general surgery</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 24/7 EMERGENCY ===== -->
+        <section class="bg-brand-light py-5" id="emergency">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/emergency.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">24/7 Emergency</h2>
+                        <p class="text-brand fw-bold">Opening hours: Open 24 hours, 7 days</p>
+                        <p>Our Emergency department never closes. It is staffed by emergency doctors and nurses, with direct access to scans, theatres and intensive care.</p>
+                        <p>You don't need an appointment for emergencies. For a life-threatening emergency, always call 999 first.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Emergency department, open 24/7</li>
+                            <li>Fully equipped ambulances</li>
+                            <li>Resuscitation and trauma bays</li>
+                            <li>Minor injuries unit</li>
+                            <li>Direct access to scans and theatres</li>
+                            <li>Children's emergency area</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Chest pain</li>
+                            <li>Difficulty breathing</li>
+                            <li>Serious injuries</li>
+                            <li>Severe bleeding</li>
+                            <li>Signs of a stroke</li>
+                        </ul>
+                        020 0000 0000
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== PHARMACY ===== -->
+        <section class="py-5" id="pharmacy">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5 mb-4">
+                        <img src="images/services/pharmacy.jpg" class="img-fluid rounded" alt="">
+                    </div>
+                    <div class="col-md-7">
+                        <h2 class="fw-bold">Pharmacy</h2>
+                        <p class="text-brand fw-bold">Opening hours: Every day, 8am–10pm</p>
+                        <p>Our pharmacy is on the ground floor next to the main entrance. Prescriptions from any CareWell doctor are sent straight to the pharmacy, so they are often ready by the time you get there.</p>
+                        <p>Our pharmacists are happy to answer questions about side effects, how to take your medicine, or whether it is safe with other medicines you take.</p>
+                        <h3 class="">What's included</h3>
+                        <ul>
+                            <li>Hospital and GP prescriptions</li>
+                            <li>Repeat prescription service</li>
+                            <li>Medicine reviews with a pharmacist</li>
+                            <li>Over-the-counter medicines</li>
+                            <li>Blood pressure checks</li>
+                            <li>Free home delivery for over-65s</li>
+                        </ul>
+                        <h3 class="">Conditions we treat</h3>
+                        <ul>
+                            <li>Minor illnesses</li>
+                            <li>Hay fever</li>
+                            <li>Coughs and colds</li>
+                            <li>Skin problems</li>
+                            <li>Questions about your medicine</li>
+                        </ul>
+                        020 0000 0000
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="bg-brand text-white text-center py-5">
+            <div class="container">
+                <h2>Need to see a doctor?</h2>
+                <p class="intro">Book online in under a minute, or call us any time.</p>
+                <a href="book.html" class="btn btn-light btn-lg">Book an appointment</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

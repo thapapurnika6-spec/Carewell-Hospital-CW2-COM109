@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="startBlog()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Health blog</h1>
+                <p class="intro mb-0">Practical advice from our doctors</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <!-- Topic filter: each button calls filterBlog() in main.js -->
+            <div class="text-center mb-4">
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-0" onclick="filterBlog('All', 0)">All</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-1" onclick="filterBlog('Prevention', 1)">Prevention</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-2" onclick="filterBlog('Heart health', 2)">Heart health</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-3" onclick="filterBlog('Fitness', 3)">Fitness</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-4" onclick="filterBlog('Nutrition', 4)">Nutrition</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-5" onclick="filterBlog('Wellbeing', 5)">Wellbeing</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="topic-6" onclick="filterBlog('Medicines', 6)">Medicines</button>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4" id="flu-season">
+                    <div class="card">
+                        <img src="images/blog/flu-season.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Prevention · 2 Dec 2026</p>
+                            <h3 class="card-title">Getting ready for flu season</h3>
+                            <p class="card-text">Flu spreads fast in winter. A jab, clean hands and staying home when you're ill all help.</p>
+                            <p class="card-text">The flu vaccine is the best protection, and it's free for over-65s, pregnant women and people with long-term conditions. It takes about two weeks to work, so get it early.</p>
+                            <p class="card-text">Wash your hands often, catch coughs and sneezes in a tissue, and stay home for at least a day after your fever goes. Call us if you are short of breath or not getting better after a week.</p>
+                            <p class="small-text mb-2">By Dr Sarah Mitchell</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="blood-pressure">
+                    <div class="card">
+                        <img src="images/blog/blood-pressure.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Heart health · 18 Nov 2026</p>
+                            <h3 class="card-title">Know your blood pressure</h3>
+                            <p class="card-text">High blood pressure rarely has symptoms. Learn what your numbers mean.</p>
+                            <p class="card-text">A reading under 120/80 is healthy. Between 120/80 and 140/90 is worth keeping an eye on. Above 140/90 on more than one day means you should book a check-up.</p>
+                            <p class="card-text">Less salt, regular walks, less alcohol and not smoking all bring blood pressure down. Our pharmacy can check yours for free.</p>
+                            <p class="small-text mb-2">By Dr Arjun Patel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="sports-injuries">
+                    <div class="card">
+                        <img src="images/blog/sports-injuries.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Fitness · 4 Nov 2026</p>
+                            <h3 class="card-title">Preventing sports injuries</h3>
+                            <p class="card-text">Most sports injuries are avoidable. A good warm-up is the place to start.</p>
+                            <p class="card-text">Warm up for ten minutes, build up training slowly (no more than 10% more each week), wear the right shoes and rest when something hurts.</p>
+                            <p class="card-text">Pain that lasts more than a week, swelling, or a joint that gives way should be checked by a doctor.</p>
+                            <p class="small-text mb-2">By Dr James Turner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="healthy-eating">
+                    <div class="card">
+                        <img src="images/blog/healthy-eating.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Nutrition · 21 Oct 2026</p>
+                            <h3 class="card-title">Simple swaps for healthier eating</h3>
+                            <p class="card-text">You don't need a strict diet. Small swaps add up over a year.</p>
+                            <p class="card-text">Swap white bread for wholemeal, sugary drinks for water or sparkling water, and crisps for nuts or fruit.</p>
+                            <p class="card-text">Aim for half your plate to be vegetables, and try to eat fish twice a week. Cooking at home a few more nights a week makes a big difference.</p>
+                            <p class="small-text mb-2">By Dr Tom Hughes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="stress">
+                    <div class="card">
+                        <img src="images/blog/stress.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Wellbeing · 7 Oct 2026</p>
+                            <h3 class="card-title">Looking after your mind</h3>
+                            <p class="card-text">Stress affects sleep, headaches and your heart. Here are a few ways to ease it.</p>
+                            <p class="card-text">Regular exercise, a fixed bedtime, time outdoors and talking to someone you trust all help. Even ten minutes of stretching or breathing exercises a day can lower stress.</p>
+                            <p class="card-text">If low mood or worry lasts more than two weeks, or stops you doing everyday things, book an appointment. You don't have to cope alone.</p>
+                            <p class="small-text mb-2">By Dr Daniel Lee</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="medicines">
+                    <div class="card">
+                        <img src="images/blog/medicines.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Medicines · 23 Sep 2026</p>
+                            <h3 class="card-title">Taking your medicines safely</h3>
+                            <p class="card-text">Five questions to ask before you start any new medicine.</p>
+                            <p class="card-text">Ask: what is it for, how and when do I take it, how long for, what side effects should I watch for, and is it safe with my other medicines?</p>
+                            <p class="card-text">Keep a list of everything you take, including vitamins and herbal remedies, and bring it to every appointment.</p>
+                            <p class="small-text mb-2">By CareWell Pharmacy Team</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="updateBadge()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== HERO: photo as the background of the whole first screen ===== -->
+        <!-- background-image is set in css/style.css (section 11, the one thing beyond the notes) -->
+        <section class="hero">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="hero-box p-4 rounded">
+                            <p class="text-brand fw-bold mb-1">WELCOME TO CAREWELL HOSPITAL</p>
+                            <h1 class="hero-title fw-bold">Stay safe, stay healthy</h1>
+                            <p class="intro">Experienced doctors, modern equipment and caring nurses, all under one roof. Book an appointment online in under a minute.</p>
+                            <a href="book.html" class="btn btn-brand btn-lg mb-2">Book an appointment</a>
+                            <a href="services.html" class="btn btn-brand-outline btn-lg mb-2">Our services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== QUICK INFO (N3 cards) ===== -->
+        <section class="container py-5">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h2 class="">Emergency 24/7</h2>
+                        <p class="mb-0">Call 020 0000 0000. For a life-threatening emergency, call 999.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h2 class="">Opening hours</h2>
+                        <p class="mb-0">Clinics Monday to Saturday, 9am to 6pm.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h2 class="">Book online</h2>
+                        <p class="mb-0"><a href="book.html">Choose your doctor</a> and a time that suits you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HOSPITAL IN NUMBERS (N3 grid: col-6 on phones, col-md-3 from 768px) ===== -->
+        <section class="container py-4">
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">140+</h2><p class="mb-0">Doctors at work</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">1040+</h2><p class="mb-0">Patients a week</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">500</h2><p class="mb-0">Beds</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">20</h2><p class="mb-0">Years of care</p></div></div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES PREVIEW ===== -->
+        <section class="container py-5">
+            <h2 class="text-center fw-bold mb-4">Our services</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/checkups.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">General Checkups</h3>
+                            <p class="card-text">Yearly health checks with blood pressure, blood sugar, cholesterol and BMI tests.</p>
+                            <a href="services.html#checkups" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/cardiology.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">Cardiology</h3>
+                            <p class="card-text">ECG, echo scans and heart specialists for chest pain and long-term heart care.</p>
+                            <a href="services.html#cardiology" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/paediatrics.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">Paediatrics</h3>
+                            <p class="card-text">Child-friendly doctors for check-ups, vaccinations and illnesses, newborn to 16.</p>
+                            <a href="services.html#paediatrics" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/orthopaedics.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">Orthopaedics</h3>
+                            <p class="card-text">Treatment for bone, joint and sports injuries, with X-ray and physio on site.</p>
+                            <a href="services.html#orthopaedics" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/neurology.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">Neurology</h3>
+                            <p class="card-text">Specialist care for headaches, seizures, memory problems and nerve conditions.</p>
+                            <a href="services.html#neurology" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card">
+                        <img src="images/services/dental.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h3 class="card-title">Dental Care</h3>
+                            <p class="card-text">Check-ups, cleaning, fillings and emergency dental appointments.</p>
+                            <a href="services.html#dental" class="btn btn-brand">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center"><a href="services.html" class="btn btn-brand">See all 9 services</a></p>
+        </section>
+
+        <!-- ===== ABOUT PREVIEW ===== -->
+        <section class="bg-brand-light py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <img src="images/doctor-patient.jpg" class="img-fluid rounded" alt="A doctor talking with a patient sitting up in a hospital bed">
+                    </div>
+                    <div class="col-md-6">
+                        <h2 class="fw-bold">We take care of your healthy life</h2>
+                        <p>CareWell Hospital has served the local community for over 20 years. Every patient gets one named doctor who follows their care from start to finish.</p>
+                        <ul>
+                            <li>Same-day tests for most clinics</li>
+                            <li>At least 20 minutes for every first appointment</li>
+                            <li>Free parking and step-free access</li>
+                        </ul>
+                        <a href="about.html" class="btn btn-brand">More about us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DOCTORS PREVIEW ===== -->
+        <section class="container py-5">
+            <h2 class="text-center fw-bold mb-4">Meet our doctors</h2>
+            <div class="row">
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card text-center">
+                        <img src="images/doctors/sarah-mitchell.jpg" class="card-img-top" alt="Photo of Dr Sarah Mitchell">
+                        <div class="card-body">
+                            <h3 class="card-title">Dr Sarah Mitchell</h3>
+                            <p class="card-text text-brand fw-bold">General Medicine</p>
+                            <a href="doctors.html#sarah-mitchell" class="btn btn-brand-outline btn-sm">View profile</a>
+                            <a href="book.html" class="btn btn-brand btn-sm" onclick="chooseDoctor('General Medicine', 'Dr Sarah Mitchell')">Book</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card text-center">
+                        <img src="images/doctors/arjun-patel.jpg" class="card-img-top" alt="Photo of Dr Arjun Patel">
+                        <div class="card-body">
+                            <h3 class="card-title">Dr Arjun Patel</h3>
+                            <p class="card-text text-brand fw-bold">Cardiology</p>
+                            <a href="doctors.html#arjun-patel" class="btn btn-brand-outline btn-sm">View profile</a>
+                            <a href="book.html" class="btn btn-brand btn-sm" onclick="chooseDoctor('Cardiology', 'Dr Arjun Patel')">Book</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card text-center">
+                        <img src="images/doctors/grace-okafor.jpg" class="card-img-top" alt="Photo of Dr Grace Okafor">
+                        <div class="card-body">
+                            <h3 class="card-title">Dr Grace Okafor</h3>
+                            <p class="card-text text-brand fw-bold">Paediatrics</p>
+                            <a href="doctors.html#grace-okafor" class="btn btn-brand-outline btn-sm">View profile</a>
+                            <a href="book.html" class="btn btn-brand btn-sm" onclick="chooseDoctor('Paediatrics', 'Dr Grace Okafor')">Book</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card text-center">
+                        <img src="images/doctors/james-turner.jpg" class="card-img-top" alt="Photo of Dr James Turner">
+                        <div class="card-body">
+                            <h3 class="card-title">Dr James Turner</h3>
+                            <p class="card-text text-brand fw-bold">Orthopaedics</p>
+                            <a href="doctors.html#james-turner" class="btn btn-brand-outline btn-sm">View profile</a>
+                            <a href="book.html" class="btn btn-brand btn-sm" onclick="chooseDoctor('Orthopaedics', 'Dr James Turner')">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center"><a href="doctors.html" class="btn btn-brand">Meet all 8 doctors</a></p>
+        </section>
+
+        <!-- ===== WHY CHOOSE US ===== -->
+        <section class="bg-brand-light py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-4">Why choose CareWell</h2>
+                <div class="row text-center">
+                    <div class="col-sm-6 col-lg-3 mb-3"><div class="card p-3"><h3 class="">Expert doctors</h3><p class="mb-0">Consultants and GPs with years of experience.</p></div></div>
+                    <div class="col-sm-6 col-lg-3 mb-3"><div class="card p-3"><h3 class="">Modern equipment</h3><p class="mb-0">On-site X-ray, scans and laboratory.</p></div></div>
+                    <div class="col-sm-6 col-lg-3 mb-3"><div class="card p-3"><h3 class="">Caring staff</h3><p class="mb-0">Nurses who treat you like family.</p></div></div>
+                    <div class="col-sm-6 col-lg-3 mb-3"><div class="card p-3"><h3 class="">Open 24/7</h3><p class="mb-0">Emergency care every hour of every day.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BLOG PREVIEW ===== -->
+        <section class="container py-5">
+            <h2 class="text-center fw-bold mb-4">Latest from our blog</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4" id="flu-season">
+                    <div class="card">
+                        <img src="images/blog/flu-season.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Prevention · 2 Dec 2026</p>
+                            <h3 class="card-title">Getting ready for flu season</h3>
+                            <p class="card-text">Flu spreads fast in winter. A jab, clean hands and staying home when you're ill all help.</p>
+                            <p class="small-text mb-2">By Dr Sarah Mitchell</p>
+                            <a href="blog.html#flu-season" class="btn btn-brand btn-sm">Read more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="blood-pressure">
+                    <div class="card">
+                        <img src="images/blog/blood-pressure.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Heart health · 18 Nov 2026</p>
+                            <h3 class="card-title">Know your blood pressure</h3>
+                            <p class="card-text">High blood pressure rarely has symptoms. Learn what your numbers mean.</p>
+                            <p class="small-text mb-2">By Dr Arjun Patel</p>
+                            <a href="blog.html#blood-pressure" class="btn btn-brand btn-sm">Read more</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4" id="sports-injuries">
+                    <div class="card">
+                        <img src="images/blog/sports-injuries.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <p class="small-text text-brand fw-bold mb-1">Fitness · 4 Nov 2026</p>
+                            <h3 class="card-title">Preventing sports injuries</h3>
+                            <p class="card-text">Most sports injuries are avoidable. A good warm-up is the place to start.</p>
+                            <p class="small-text mb-2">By Dr James Turner</p>
+                            <a href="blog.html#sports-injuries" class="btn btn-brand btn-sm">Read more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="bg-brand text-white text-center py-5">
+            <div class="container">
+                <h2>Need to see a doctor?</h2>
+                <p class="intro">Book online in under a minute, or call us any time.</p>
+                <a href="book.html" class="btn btn-light btn-lg">Book an appointment</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
