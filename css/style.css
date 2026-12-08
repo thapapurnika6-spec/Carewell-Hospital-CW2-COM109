@@ -1,0 +1,240 @@
+/* =========================================================
+   CareWell Hospital - our own styles (style.css)
+   Linked AFTER bootstrap.min.css so these rules can override
+   Bootstrap's (N3). Only uses CSS from Notes 2, plus a media
+   query from Notes 3.
+
+   Colours (N2 hex colours):
+     #0b7a67  main green
+     #e8f6f3  pale green background
+     #2c3e50  dark blue-grey
+     #333333  body text
+   ========================================================= */
+
+
+/* ---------- 1. Whole page (N2 element selector, font-family) ---------- */
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;   /* fallbacks end in a generic */
+    color: #333333;
+}
+
+
+/* ---------- 2. Brand colours (N2 class selectors) ---------- */
+.bg-brand {
+    background-color: #0b7a67;
+}
+
+.bg-brand-light {
+    background-color: #e8f6f3;
+}
+
+.text-brand {
+    color: #0b7a67;
+}
+
+
+/* ---------- 3. Buttons (N2 :hover, opacity, transition) ---------- */
+/* transition goes on the normal rule, so it animates both ways (N2) */
+.btn-brand {
+    background-color: #0b7a67;
+    color: #ffffff;
+    border: 2px solid #0b7a67;
+    transition: opacity 0.3s;
+}
+
+.btn-brand:hover {
+    background-color: #0b7a67;
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+.btn-brand-outline {
+    background-color: #ffffff;
+    color: #0b7a67;
+    border: 2px solid #0b7a67;
+    transition: background-color 0.3s;
+}
+
+.btn-brand-outline:hover {
+    background-color: #0b7a67;
+    color: #ffffff;
+}
+
+
+/* ---------- 4. Top bar and menu ---------- */
+.top-bar {
+    background-color: #2c3e50;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+.top-bar a {
+    color: #ffffff;
+}
+
+/* the number of booked appointments next to "My Appointments" */
+.badge-count {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #0b7a67;
+    border-radius: 10px;
+    padding: 0 7px;
+    font-size: 12px;
+}
+
+
+/* ---------- 5. Text sizes (N2 units: px) ---------- */
+.hero-title {
+    font-size: 34px;            /* phones first (N3 mobile first) */
+}
+
+.intro {
+    font-size: 19px;
+}
+
+.small-text {
+    font-size: 14px;
+}
+
+.card h2,
+.card h3,
+.message-box h2,
+footer h2 {
+    font-size: 20px;            /* N2 group + descendant selectors */
+}
+
+
+/* ---------- 6. Boxes (N2 box model, borders, border-radius) ---------- */
+.number-box {
+    background-color: #e8f6f3;
+    border: 1px solid #cfe9e3;
+    border-radius: 8px;
+}
+
+.card {
+    border: 1px solid #cfe9e3;
+}
+
+/* Message boxes for errors, success and "please log in" (N2 box model, colours) */
+.message-box {
+    padding: 15px;
+    margin: 0 0 15px 0;            /* N2 shorthand: top right bottom left */
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+.error-box {
+    background-color: #fdecea;
+    border-color: #e6b0aa;
+    color: #a93226;
+}
+
+.success-box {
+    background-color: #e8f6f3;
+    border-color: #0b7a67;
+    color: #095f50;
+}
+
+.warning-box {
+    background-color: #fef5e7;
+    border-color: #f0c36d;
+    color: #7a5200;
+}
+
+/* hidden until JavaScript sets style.display = "block" (N2 display: none) */
+.hidden-box {
+    display: none;
+}
+
+
+/* ---------- 7. Tables (N1 table, N2 accessible table) ---------- */
+.data-table {
+    width: 100%;
+    border: 1px solid #cfe9e3;
+}
+
+.data-table th,
+.data-table td {
+    padding: 8px;
+    border: 1px solid #cfe9e3;
+}
+
+.data-table thead th {
+    background-color: #0b7a67;
+    color: #ffffff;
+}
+
+.data-table caption {
+    color: #333333;
+    font-size: 14px;
+}
+
+.status-booked {
+    color: #0b7a67;
+}
+
+.status-cancelled {
+    color: #a93226;
+}
+
+
+/* ---------- 8. FAQ question buttons (N2 cursor: pointer) ---------- */
+.faq-question {
+    background-color: #ffffff;
+    color: #2c3e50;
+    border: none;
+    padding: 0;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    color: #0b7a67;
+}
+
+
+/* ---------- 9. Footer links (N2 descendant selector, link states) ---------- */
+footer a:link,
+footer a:visited {
+    color: #7fe0cc;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+
+/* ---------- 10. Home page hero ---------- */
+/* The white box keeps the heading readable on top of the photo (N2 colours, box model) */
+.hero-box {
+    background-color: #ffffff;
+    border: 1px solid #cfe9e3;
+}
+
+
+/* ---------- 11. Home page background photo (BEYOND THE NOTES) ----------
+   The notes only teach background-color. These three properties put a photo
+   behind the whole first screen:
+     background-image    - which picture (the path is from the css folder, so "../")
+     background-size     - "cover" stretches it to fill the section without squashing it
+     background-position - "center" keeps the middle of the photo in view
+   ---------------------------------------------------------------------- */
+.hero {
+    background-image: url("../images/hero-building.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 60px 0;             /* phones: a shorter photo */
+}
+
+
+/* ---------- 12. Bigger screens (N3 media query, mobile first) ---------- */
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .hero {
+        padding: 180px 0;        /* tablets and up: the photo fills the first screen */
+    }
+}

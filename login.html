@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="startLogin()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link active" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Your account</h1>
+                <p class="intro mb-0">Log in to see your appointments and messages</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <!-- Shown when someone is logged in -->
+            <div class="message-box success-box hidden-box" id="logged-in-box">
+                <h2 id="logged-in-text"></h2>
+                <p>You can book appointments and see everything you have booked or sent.</p>
+                <a href="appointments.html" class="btn btn-brand">My appointments</a>
+                <a href="book.html" class="btn btn-brand-outline">Book an appointment</a>
+                <button type="button" class="btn btn-danger" onclick="logout()">Log out</button>
+            </div>
+
+            <!-- Shown when nobody is logged in -->
+            <div class="row" id="login-forms">
+                <div class="col-lg-6 mb-4">
+                    <!-- N6 login check: email AND password must both match -->
+                    <form class="card p-4">
+                        <h2>Log in</h2>
+                        <p>Already have an account?</p>
+                        <div class="mb-3">
+                            <label for="l-email">Email</label>
+                            <input type="email" id="l-email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="l-password">Password</label>
+                            <input type="password" id="l-password" class="form-control">
+                        </div>
+                        <div class="message-box error-box hidden-box" id="l-errors"></div>
+                        <button type="button" class="btn btn-brand" onclick="login()">Log in</button>
+                        <p class="small-text mt-3 mb-0">Demo account: demo@carewell.example / demo123</p>
+                    </form>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <form class="card p-4">
+                        <h2>Create an account</h2>
+                        <p>New here? It takes a few seconds. Fields marked * are required.</p>
+                        <div class="mb-3">
+                            <label for="r-name">Full name *</label>
+                            <input type="text" id="r-name" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="r-email">Email *</label>
+                            <input type="email" id="r-email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="r-phone">Phone number *</label>
+                            <input type="text" id="r-phone" class="form-control" placeholder="07123 456789">
+                        </div>
+                        <div class="mb-3">
+                            <label for="r-password">Password * (at least 6 characters)</label>
+                            <input type="password" id="r-password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="r-confirm">Type the password again *</label>
+                            <input type="password" id="r-confirm" class="form-control">
+                        </div>
+                        <div class="message-box error-box hidden-box" id="r-errors"></div>
+                        <button type="button" class="btn btn-brand" onclick="register()">Create account</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an appointment | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="startBooking()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Book an appointment</h1>
+                <p class="intro mb-0">Choose your doctor and a time that suits you</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <!-- Shown instead of the form when nobody is logged in -->
+                    <div class="message-box warning-box hidden-box" id="b-login-needed">
+                        <h2>Please log in first</h2>
+                        <p>You need an account to book, so your appointments are saved to you and you can see them later.</p>
+                        <a href="login.html" class="btn btn-brand">Log in or create an account</a>
+                    </div>
+
+                    <!-- N6 form pattern: type="button" + onclick, so the page does not reload -->
+                    <form id="booking-form" class="card p-4">
+                        <h2 class="">Your appointment</h2>
+                        <p>Fields marked * are required. Your details come from your account.</p>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="b-name">Full name *</label>
+                                <input type="text" id="b-name" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-email">Email *</label>
+                                <input type="email" id="b-email" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-phone">Phone number *</label>
+                                <input type="text" id="b-phone" class="form-control" placeholder="07123 456789">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-date">Date *</label>
+                                <input type="text" id="b-date" class="form-control" placeholder="DD/MM/YYYY">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-dept">Department *</label>
+                                <select id="b-dept" class="form-control" onchange="fillDoctors()">
+                                    <option value="">Choose a department</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-doctor">Doctor *</label>
+                                <select id="b-doctor" class="form-control">
+                                    <option value="">Choose a department first</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="b-time">Time of day *</label>
+                                <select id="b-time" class="form-control">
+                                    <option value="">Choose a time</option>
+                                    <option value="Morning (9am-12pm)">Morning (9am-12pm)</option>
+                                    <option value="Afternoon (12pm-3pm)">Afternoon (12pm-3pm)</option>
+                                    <option value="Evening (3pm-6pm)">Evening (3pm-6pm)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="b-visit">First visit or follow-up? *</label>
+                                <select id="b-visit" class="form-control">
+                                    <option value="">Choose one</option>
+                                    <option value="First visit">First visit</option>
+                                    <option value="Follow-up">Follow-up</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="b-message">Reason for visit (optional)</label>
+                            <textarea id="b-message" class="form-control" rows="3" onkeyup="countLetters()"></textarea>
+                            <p class="small-text" id="b-count">0 / 300</p>
+                        </div>
+
+                        <div class="message-box error-box hidden-box" id="b-errors"></div>
+
+                        <button type="button" class="btn btn-brand btn-lg" onclick="bookAppointment()">Book appointment</button>
+                    </form>
+
+                    <div class="message-box success-box hidden-box" id="b-success">
+                        <h2 class="">Appointment booked</h2>
+                        <p id="b-success-text"></p>
+                        <a href="appointments.html" class="btn btn-brand">View my appointments</a>
+                        <a href="book.html" class="btn btn-brand-outline">Book another</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card p-3 mb-3">
+                        <h2 class="">Before you book</h2>
+                        <ul class="mb-0">
+                            <li>Appointments last 20 to 30 minutes</li>
+                            <li>Please arrive 10 minutes early</li>
+                            <li>Bring a list of any medicines you take</li>
+                            <li>You can cancel online any time</li>
+                        </ul>
+                    </div>
+                    <div class="message-box error-box">
+                        <h2 class="">Emergency?</h2>
+                        <p class="mb-0">Don't book online. Call 999, or our Emergency department on 020 0000 0000.</p>
+                    </div>
+                    <img src="images/doctor-phone.jpg" class="img-fluid rounded" alt="">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
