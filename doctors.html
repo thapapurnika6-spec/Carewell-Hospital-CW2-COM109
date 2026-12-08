@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="startDoctors()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Our doctors</h1>
+                <p class="intro mb-0">Specialists who take the time to listen</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <!-- Department filter: each button calls filterDoctors() in main.js -->
+            <div class="text-center mb-2">
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-0" onclick="filterDoctors('All', 0)">All</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-1" onclick="filterDoctors('General Medicine', 1)">General Medicine</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-2" onclick="filterDoctors('Cardiology', 2)">Cardiology</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-3" onclick="filterDoctors('Paediatrics', 3)">Paediatrics</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-4" onclick="filterDoctors('Orthopaedics', 4)">Orthopaedics</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-5" onclick="filterDoctors('Neurology', 5)">Neurology</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-6" onclick="filterDoctors('Dentistry', 6)">Dentistry</button>
+                <button type="button" class="btn btn-brand-outline btn-sm mb-2" id="filter-7" onclick="filterDoctors('General Surgery', 7)">General Surgery</button>
+            </div>
+            <p class="text-center" id="doctor-count"></p>
+
+            <!-- Dr Sarah Mitchell -->
+            <section class="card p-3 mb-4" id="sarah-mitchell">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/sarah-mitchell.jpg" class="img-fluid rounded" alt="Photo of Dr Sarah Mitchell">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Sarah Mitchell</h2>
+                        <p class="text-brand fw-bold">Lead GP · <a href="services.html#checkups">General Medicine</a></p>
+                        <p>15 years' experience · Speaks English, French</p>
+                            <p>Dr Mitchell leads our general medicine team. She has worked as a family doctor for 15 years and has a special interest in preventive care, helping patients make small changes that keep them well.</p>
+                            <p>Outside work she is a keen hill walker and runs the hospital's monthly health walk.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, University of Manchester</li>
+                                    <li>MRCGP (Royal College of General Practitioners)</li>
+                                    <li>Diploma in Child Health</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Tuesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Thursday</th><td>9am – 1pm</td></tr>
+                                        <tr><th scope="row">Saturday</th><td>9am – 1pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('General Medicine', 'Dr Sarah Mitchell')">Book with Dr Mitchell</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Tom Hughes -->
+            <section class="card p-3 mb-4" id="tom-hughes">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/tom-hughes.jpg" class="img-fluid rounded" alt="Photo of Dr Tom Hughes">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Tom Hughes</h2>
+                        <p class="text-brand fw-bold">GP · <a href="services.html#checkups">General Medicine</a></p>
+                        <p>6 years' experience · Speaks English, Welsh</p>
+                            <p>Dr Hughes is a GP with an interest in men's health, sports medicine and mental wellbeing.</p>
+                            <p>He runs our evening clinic for patients who can't take time off work.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBChB, University of Bristol</li>
+                                    <li>MRCGP (Royal College of General Practitioners)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>12pm – 8pm</td></tr>
+                                        <tr><th scope="row">Wednesday</th><td>12pm – 8pm</td></tr>
+                                        <tr><th scope="row">Friday</th><td>9am – 5pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('General Medicine', 'Dr Tom Hughes')">Book with Dr Hughes</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Arjun Patel -->
+            <section class="card p-3 mb-4" id="arjun-patel">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/arjun-patel.jpg" class="img-fluid rounded" alt="Photo of Dr Arjun Patel">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Arjun Patel</h2>
+                        <p class="text-brand fw-bold">Consultant Cardiologist · <a href="services.html#cardiology">Cardiology</a></p>
+                        <p>12 years' experience · Speaks English, Hindi, Gujarati</p>
+                            <p>Dr Patel is a consultant cardiologist who specialises in heart rhythm problems such as atrial fibrillation.</p>
+                            <p>He set up our same-day chest pain clinic, which sees most patients within four hours of referral.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, King's College London</li>
+                                    <li>MRCP (Royal College of Physicians)</li>
+                                    <li>Fellowship in Cardiac Electrophysiology</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Wednesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Friday</th><td>9am – 1pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('Cardiology', 'Dr Arjun Patel')">Book with Dr Patel</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Grace Okafor -->
+            <section class="card p-3 mb-4" id="grace-okafor">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/grace-okafor.jpg" class="img-fluid rounded" alt="Photo of Dr Grace Okafor">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Grace Okafor</h2>
+                        <p class="text-brand fw-bold">Consultant Paediatrician · <a href="services.html#paediatrics">Paediatrics</a></p>
+                        <p>10 years' experience · Speaks English, Yoruba</p>
+                            <p>Dr Okafor has looked after children for ten years, from newborns to teenagers. Parents often mention how calm she makes nervous children feel.</p>
+                            <p>She leads our childhood asthma and allergy clinic.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, University of Lagos</li>
+                                    <li>MRCPCH (Royal College of Paediatrics and Child Health)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Tuesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Thursday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Saturday</th><td>9am – 1pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('Paediatrics', 'Dr Grace Okafor')">Book with Dr Okafor</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr James Turner -->
+            <section class="card p-3 mb-4" id="james-turner">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/james-turner.jpg" class="img-fluid rounded" alt="Photo of Dr James Turner">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr James Turner</h2>
+                        <p class="text-brand fw-bold">Orthopaedic Surgeon · <a href="services.html#orthopaedics">Orthopaedics</a></p>
+                        <p>9 years' experience · Speaks English, Portuguese</p>
+                            <p>Dr Turner specialises in knee, shoulder and sports injuries, and was previously team doctor for a semi-professional football club.</p>
+                            <p>He believes in getting patients moving again as quickly and safely as possible.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, University College London</li>
+                                    <li>FRCS (Trauma & Orthopaedics)</li>
+                                    <li>Diploma in Sports Medicine</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>9am – 1pm</td></tr>
+                                        <tr><th scope="row">Tuesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Thursday</th><td>9am – 5pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('Orthopaedics', 'Dr James Turner')">Book with Dr Turner</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Daniel Lee -->
+            <section class="card p-3 mb-4" id="daniel-lee">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/daniel-lee.jpg" class="img-fluid rounded" alt="Photo of Dr Daniel Lee">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Daniel Lee</h2>
+                        <p class="text-brand fw-bold">Consultant Neurologist · <a href="services.html#neurology">Neurology</a></p>
+                        <p>7 years' experience · Speaks English, Korean</p>
+                            <p>Dr Lee is a neurologist with a special interest in migraine and epilepsy.</p>
+                            <p>He runs our headache clinic and works with the research team on new migraine treatments.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, Imperial College London</li>
+                                    <li>MRCP (Neurology)</li>
+                                    <li>PhD in Clinical Neuroscience</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Tuesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Wednesday</th><td>9am – 5pm</td></tr>
+                                        <tr><th scope="row">Friday</th><td>9am – 5pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('Neurology', 'Dr Daniel Lee')">Book with Dr Lee</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Elena Rossi -->
+            <section class="card p-3 mb-4" id="elena-rossi">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/elena-rossi.jpg" class="img-fluid rounded" alt="Photo of Dr Elena Rossi">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Elena Rossi</h2>
+                        <p class="text-brand fw-bold">Lead Dentist · <a href="services.html#dental">Dentistry</a></p>
+                        <p>11 years' experience · Speaks English, Italian, Spanish</p>
+                            <p>Dr Rossi leads our dental team and is known for her gentle approach with nervous patients.</p>
+                            <p>She also runs the children's dental clinic on Saturday mornings.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>BDS, University of Birmingham</li>
+                                    <li>MJDF (Royal College of Surgeons)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>8am – 4pm</td></tr>
+                                        <tr><th scope="row">Wednesday</th><td>8am – 4pm</td></tr>
+                                        <tr><th scope="row">Thursday</th><td>10am – 6pm</td></tr>
+                                        <tr><th scope="row">Saturday</th><td>8am – 12pm</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('Dentistry', 'Dr Elena Rossi')">Book with Dr Rossi</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Dr Omar Haddad -->
+            <section class="card p-3 mb-4" id="omar-haddad">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <img src="images/doctors/omar-haddad.jpg" class="img-fluid rounded" alt="Photo of Dr Omar Haddad">
+                    </div>
+                    <div class="col-md-9">
+                        <h2 class="fw-bold">Dr Omar Haddad</h2>
+                        <p class="text-brand fw-bold">Consultant Surgeon · <a href="services.html#surgery">General Surgery</a></p>
+                        <p>14 years' experience · Speaks English, Arabic</p>
+                            <p>Dr Haddad is a consultant general surgeon who specialises in keyhole surgery for hernias and gallstones.</p>
+                            <p>He has carried out more than 3,000 operations and teaches surgical trainees.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 class="fw-bold">Qualifications</h3>
+                                <ul>
+                                    <li>MBBS, University of Edinburgh</li>
+                                    <li>FRCS (General Surgery)</li>
+                                    <li>Certificate in Laparoscopic Surgery</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="data-table">
+                                    <caption>Clinic days</caption>
+                                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row">Monday</th><td>8am – 6pm (theatre)</td></tr>
+                                        <tr><th scope="row">Wednesday</th><td>9am – 1pm (clinic)</td></tr>
+                                        <tr><th scope="row">Thursday</th><td>8am – 6pm (theatre)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <a href="book.html" class="btn btn-brand mt-3" onclick="chooseDoctor('General Surgery', 'Dr Omar Haddad')">Book with Dr Haddad</a>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="bg-brand text-white text-center py-5">
+            <div class="container">
+                <h2>Need to see a doctor?</h2>
+                <p class="intro">Book online in under a minute, or call us any time.</p>
+                <a href="book.html" class="btn btn-light btn-lg">Book an appointment</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

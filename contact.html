@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="startContact()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">Contact us</h1>
+                <p class="intro mb-0">We're here to help, every day</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="row text-center">
+                <div class="col-md-4 mb-3"><div class="card p-3"><h2 class="">Phone</h2><p class="mb-0">020 0000 0000<br>Emergency, 24 hours</p></div></div>
+                <div class="col-md-4 mb-3"><div class="card p-3"><h2 class="">Email</h2><p class="mb-0"><a href="mailto:info@carewell.example">info@carewell.example</a><br>Reply within 1 working day</p></div></div>
+                <div class="col-md-4 mb-3"><div class="card p-3"><h2 class="">Address</h2><p class="mb-0">12 Health Street<br>London</p></div></div>
+            </div>
+        </section>
+
+        <section class="container pb-5">
+            <div class="row">
+                <div class="col-lg-7 mb-4">
+                    <!-- N6 Contact Us pattern -->
+                    <form class="card p-4" id="contact-form">
+                        <h2 class="">Send us a message</h2>
+                        <p>For medical emergencies, call 999. Fields marked * are required.</p>
+                        <div class="mb-3">
+                            <label for="c-name">Your name *</label>
+                            <input type="text" id="c-name" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="c-email">Email *</label>
+                            <input type="email" id="c-email" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="c-subject">Subject *</label>
+                            <select id="c-subject" class="form-control">
+                                <option value="">Choose a subject</option>
+                                <option value="General question">General question</option>
+                                <option value="Appointments">Appointments</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Visiting">Visiting</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="c-message">Message *</label>
+                            <textarea id="c-message" class="form-control" rows="5"></textarea>
+                        </div>
+                        <div class="message-box error-box hidden-box" id="c-errors"></div>
+                        <div class="message-box success-box hidden-box" id="c-success"></div>
+                        <button type="button" class="btn btn-brand" onclick="sendMessage()">Send message</button>
+                    </form>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card p-3 mb-3">
+                        <table class="data-table">
+                            <caption>Opening hours</caption>
+                            <thead><tr><th scope="col">Department</th><th scope="col">Hours</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Emergency</th><td>24 hours, every day</td></tr>
+                                <tr><th scope="row">Outpatient clinics</th><td>Mon–Sat, 9am–6pm</td></tr>
+                                <tr><th scope="row">Pharmacy</th><td>Every day, 8am–10pm</td></tr>
+                                <tr><th scope="row">Visiting</th><td>Every day, 11am–8pm</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <img src="images/about/reception.jpg" class="img-fluid rounded" alt="The hospital reception desk">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FAQ: each question shows or hides its answer with toggleBox() ===== -->
+        <section class="bg-brand-light py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-4">Frequently asked questions</h2>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-1" onclick="toggleBox('faq-1')">Do I need a referral to book?</button>
+                    <div class="hidden-box mt-2" id="faq-1"><p class="mb-0">No. You can book any department yourself online. If you have a letter from another doctor, bring it with you.</p></div>
+                </div>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-2" onclick="toggleBox('faq-2')">How do I cancel an appointment?</button>
+                    <div class="hidden-box mt-2" id="faq-2"><p class="mb-0">Go to <a href="appointments.html">My Appointments</a> and press Cancel next to the booking. Please cancel at least 24 hours before if you can.</p></div>
+                </div>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-3" onclick="toggleBox('faq-3')">Is there parking?</button>
+                    <div class="hidden-box mt-2" id="faq-3"><p class="mb-0">Yes, free parking for patients and visitors, including disabled bays next to the main entrance.</p></div>
+                </div>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-4" onclick="toggleBox('faq-4')">Can someone come with me?</button>
+                    <div class="hidden-box mt-2" id="faq-4"><p class="mb-0">Yes, one adult can come with you to any appointment. Children can bring two parents or carers.</p></div>
+                </div>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-5" onclick="toggleBox('faq-5')">When are visiting hours?</button>
+                    <div class="hidden-box mt-2" id="faq-5"><p class="mb-0">Ward visiting is 11am to 8pm every day. The children's ward allows parents at any time.</p></div>
+                </div>
+                <div class="card mb-2 p-3">
+                    <button type="button" class="faq-question fw-bold" id="faq-btn-6" onclick="toggleBox('faq-6')">Do you have interpreters?</button>
+                    <div class="hidden-box mt-2" id="faq-6"><p class="mb-0">Yes, for over 40 languages, including British Sign Language. Tell us when you book.</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>

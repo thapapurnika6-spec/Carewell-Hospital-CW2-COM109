@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About us | CareWell Hospital</title>
+    <!-- N3: Bootstrap first, then our own CSS so our rules can override it -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="updateBadge()">
+
+    <!-- ===== TOP BAR (N1 links, N2 skip link) ===== -->
+    <div class="top-bar" id="top">
+        <div class="container">
+            <a href="#main">Skip to main content</a>
+            <span class="float-end">Emergency 24/7: 020 0000 0000</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR (N3 Bootstrap 5 navbar) ===== -->
+    <!-- sticky-top keeps the menu at the top of the screen while scrolling (beyond the notes, see README) -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CareWell Hospital</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                    <span class="visually-hidden">Open menu</span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments <span class="badge-count" id="appt-count">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><span id="account-link">Log in</span></a></li>
+                    </ul>
+                    <a href="book.html" class="btn btn-light">Book now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== PAGE BANNER (N3 utility classes, like the Lab 3 header) ===== -->
+        <section class="bg-brand-light text-center py-5">
+            <div class="container">
+                <h1 class="fw-bold">About us</h1>
+                <p class="intro mb-0">Over 20 years of caring for our community</p>
+            </div>
+        </section>
+
+        <!-- ===== OUR STORY ===== -->
+        <section class="container py-5">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h2 class="fw-bold">From a small clinic to a full hospital</h2>
+                    <p>CareWell started in 2006 as a five-room GP clinic on Health Street. Today we have 500 beds, eight specialist departments and a 24-hour Emergency department.</p>
+                    <p>What hasn't changed is how we work. Every patient has one named doctor, every first appointment lasts at least 20 minutes, and you always leave with a written plan.</p>
+                    <button type="button" class="btn btn-brand" id="about-btn" onclick="toggleBox('about-more')">Learn more</button>
+                    <div id="about-more" class="hidden-box mt-3">
+                        <ul>
+                            <li>Open 24 hours, 7 days a week for emergencies</li>
+                            <li>Outpatient clinics Monday to Saturday, 9am to 6pm</li>
+                            <li>Free parking for patients and visitors</li>
+                            <li>Step-free access to every floor</li>
+                            <li>Interpreters for over 40 languages</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <img src="images/about/team.jpg" class="img-fluid rounded" alt="Two doctors looking at a scan on a computer screen">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MISSION, VISION, VALUES ===== -->
+        <section class="bg-brand-light py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-4">What we stand for</h2>
+                <div class="row text-center">
+                    <div class="col-md-4 mb-3"><div class="card p-3"><h3 class="">Our mission</h3><p class="mb-0">To give every patient safe, kind and fast care, close to home.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="card p-3"><h3 class="">Our vision</h3><p class="mb-0">A community where nobody waits too long to see a doctor.</p></div></div>
+                    <div class="col-md-4 mb-3"><div class="card p-3"><h3 class="">Our values</h3><p class="mb-0">Respect, honesty, teamwork and putting the patient first.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HOSPITAL IN NUMBERS (N3 grid: col-6 on phones, col-md-3 from 768px) ===== -->
+        <section class="container py-4">
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">140+</h2><p class="mb-0">Doctors at work</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">1040+</h2><p class="mb-0">Patients a week</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">500</h2><p class="mb-0">Beds</p></div></div>
+                <div class="col-6 col-md-3 mb-3"><div class="number-box p-3"><h2 class="fw-bold text-brand">20</h2><p class="mb-0">Years of care</p></div></div>
+            </div>
+        </section>
+
+        <!-- ===== OUR JOURNEY (N1 table, N2 accessible table: caption + th scope) ===== -->
+        <section class="container py-5">
+            <h2 class="text-center fw-bold mb-4">Our journey</h2>
+            <div class="table-box">
+                <table class="data-table">
+                    <caption>Key dates in CareWell's history</caption>
+                    <thead>
+                        <tr><th scope="col">Year</th><th scope="col">Milestone</th><th scope="col">What happened</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">2006</th><td>CareWell Clinic opens</td><td>Five GP rooms and a small pharmacy on Health Street.</td></tr>
+                        <tr><th scope="row">2011</th><td>Children's clinic</td><td>Paediatrics and a children's waiting area are added.</td></tr>
+                        <tr><th scope="row">2015</th><td>Becoming a hospital</td><td>The new building opens with 200 beds and two theatres.</td></tr>
+                        <tr><th scope="row">2019</th><td>Emergency department</td><td>24/7 emergency care and our own ambulance team.</td></tr>
+                        <tr><th scope="row">2024</th><td>500 beds</td><td>A new wing for heart, brain and surgical care.</td></tr>
+                        <tr><th scope="row">2026</th><td>Online booking</td><td>Patients can book and manage appointments on this website.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== FACILITIES ===== -->
+        <section class="bg-brand-light py-5">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-4">Our facilities</h2>
+                <div class="row">
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="images/about/ward.jpg" class="card-img-top" alt="A clean hospital ward with beds and curtains">
+                        <div class="card-body">
+                            <h3 class="card-title">Modern wards</h3>
+                            <p class="card-text">Bright wards with private bays.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="images/about/theatre.jpg" class="card-img-top" alt="Surgeons working in an operating theatre">
+                        <div class="card-body">
+                            <h3 class="card-title">Operating theatres</h3>
+                            <p class="card-text">Four theatres for planned and emergency surgery.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="images/about/laboratory.jpg" class="card-img-top" alt="A hospital laboratory with testing machines">
+                        <div class="card-body">
+                            <h3 class="card-title">Laboratory</h3>
+                            <p class="card-text">Most blood results back the same day.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="images/about/dental-suite.jpg" class="card-img-top" alt="A dental treatment room with a dental chair">
+                        <div class="card-body">
+                            <h3 class="card-title">Dental suite</h3>
+                            <p class="card-text">Three treatment rooms with digital X-ray.</p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CALL TO ACTION ===== -->
+        <section class="bg-brand text-white text-center py-5">
+            <div class="container">
+                <h2>Need to see a doctor?</h2>
+                <p class="intro">Book online in under a minute, or call us any time.</p>
+                <a href="book.html" class="btn btn-light btn-lg">Book an appointment</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h2 class="">CareWell Hospital</h2>
+                    <p>12 Health Street, London<br>
+                    Phone: 020 0000 0000<br>
+                    Email: <a href="mailto:info@carewell.example">info@carewell.example</a></p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Pages</h2>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Health blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h2 class="">Appointments</h2>
+                    <ul>
+                        <li><a href="book.html">Book an appointment</a></li>
+                        <li><a href="appointments.html">My appointments</a></li>
+                    </ul>
+                    <a href="#top">Back to top</a>
+                </div>
+            </div>
+            <p class="text-center mb-0">&copy; 2026 CareWell Hospital · Coursework project, not a real hospital · Photos from Unsplash</p>
+        </div>
+    </footer>
+
+    <!-- N3: JavaScript goes at the end of the body -->
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
